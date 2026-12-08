@@ -1,0 +1,25 @@
+name: Verify cardiovascular cohort report
+on:
+  pull_request:
+  push:
+    branches: [main, portfolio/cardio-risk-analysis]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v
+      - run: python Analysis.py
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python browser_check.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cardiovascular-previews
+          path: browser-review/
