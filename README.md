@@ -11,7 +11,21 @@ python Analysis.py
 python -m unittest -v
 ```
 
-Open `results/cardiovascular.html` in a browser. The report supports cohort filters, pressure and BMI distributions, comparison tables and a source-data audit.
+Open `results/cardiovascular.html` in a browser. The report supports cohort filters, pressure and BMI distributions, comparison tables, age-stratified comparisons and a source-data audit. The age matrix holds other filters fixed while comparing within each age band; sparse cells are suppressed.
+
+## What the records show
+
+| Data quality measure | Count |
+| --- | ---: |
+| Cardiovascular records | 70,000 |
+| Matched alcohol records | 56,903 |
+| Missing alcohol records | 13,097 |
+| Blood pressure pairs outside the analysis rules | 1,334 |
+| BMI records outside the analysis rules | 44 |
+
+Among the 68,666 valid pressure pairs, 34.3% meet the descriptive pressure marker. The mean BMI among 69,956 eligible records is 27.5 kg/m². The alcohol variable is unavailable for 18.7% of participants, so a comparison restricted to known alcohol values does not represent the entire dataset.
+
+For the 50–59 age group, marker proportions are 30.3%, 48.7% and 53.7% across the three recorded cholesterol codes. The source codebook has not been verified, and the differences are descriptive rather than adjusted effects.
 
 ## Data and methodology
 

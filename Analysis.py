@@ -52,7 +52,7 @@ def analyse(base_path, alcohol_path):
         g=category(sex,[1,2]); ch=category(chol,[1,2,3]); sm=category(smoke,[0,1]); al=category(number(alcohol.get(key,{}),"alco"),[0,1])
         a=band(age,[40,50,60,70]) if okage else -1
         b=band(bmi,[18.5,25,30,35]) if okbmi else -1
-        for k,flag in zip(audit.keys(),[not okage,not okbmi,not okbp,g<0,ch<0,sm<0,al<0]):
+        for k,flag in zip(("invalid_age","invalid_bmi","invalid_bp","unknown_gender","unknown_cholesterol","unknown_smoking","unknown_alcohol"),[not okage,not okbmi,not okbp,g<0,ch<0,sm<0,al<0]):
             audit[k]+=int(flag)
         c=cells[(a,b,g,ch,sm,al)]
         c[0]+=1

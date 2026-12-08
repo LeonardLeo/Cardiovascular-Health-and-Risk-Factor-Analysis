@@ -26,6 +26,9 @@ with sync_playwright() as p:
     page.locator("#tab-compare").click()
     page.locator("#group").select_option("3")
     assert page.locator("#groups tr").count()==4
+    assert page.locator("#stratified tbody tr").count()==4
+    assert page.locator("#stratified tbody tr").first.locator("td").count()==5
+    assert page.locator("#comparison-bars .comp-row").count()==4
     capture(page,"comparison")
     page.locator("#tab-quality").click()
     assert "matched ids" in page.locator("#audit").inner_text()
@@ -33,6 +36,8 @@ with sync_playwright() as p:
     page.locator("#reset").click()
     assert int(page.locator("#n").inner_text().replace(",",""))==audit["base_rows"]
     page.set_viewport_size({"width":390,"height":844})
+    page.locator("#filter-panel summary").click()
+    assert not page.locator("#filter-panel").evaluate("(el)=>el.open")
     page.locator("#tab-profile").click()
     capture(page,"mobile")
     assert not errors,errors

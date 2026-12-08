@@ -6,7 +6,11 @@ class AnalysisTests(unittest.TestCase):
     def test_actual_records(self):
         r=analyse(ROOT/"Data/cardio_base.csv",ROOT/"Data/cardio_alco.csv")
         a=r["audit"]
-        self.assertGreater(a["base_rows"],1000)
+        self.assertEqual(a["base_rows"],70000)
+        self.assertEqual(a["matched_ids"],56903)
+        self.assertEqual(a["base_only_ids"],13097)
+        self.assertEqual(a["invalid_bp"],1334)
+        self.assertEqual(a["invalid_bmi"],44)
         self.assertEqual(a["matched_ids"]+a["base_only_ids"],a["base_rows"])
         self.assertEqual(a["matched_ids"]+a["alcohol_only_ids"],a["alcohol_rows"])
         self.assertEqual(sum(v[0] for _,v in r["cells"]),a["base_rows"])
