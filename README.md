@@ -2,6 +2,10 @@
 
 Blood pressure, body measurements and recorded lifestyle factors are examined together in an interactive cohort report. The analysis compares measured characteristics rather than attempting to predict cardiovascular disease: the supplied records contain no disease outcome or follow-up label.
 
+![Cardiovascular cohort atlas showing the measured pressure and BMI distributions](docs/screenshots/measurements.jpg)
+
+[Age-stratified cohort comparison](docs/screenshots/comparison.jpg) | [Source-data audit](docs/screenshots/quality.jpg) | [Mobile layout](docs/screenshots/mobile.jpg)
+
 ## Explore the report
 
 Generate the self-contained HTML file with Python 3.10 or later. No Python packages or external services are required.
@@ -26,6 +30,8 @@ Open `results/cardiovascular.html` in a browser. The report supports cohort filt
 Among the 68,666 valid pressure pairs, 34.3% meet the descriptive pressure marker. The mean BMI among 69,956 eligible records is 27.5 kg/m². The alcohol variable is unavailable for 18.7% of participants, so a comparison restricted to known alcohol values does not represent the entire dataset.
 
 For the 50–59 age group, marker proportions are 30.3%, 48.7% and 53.7% across the three recorded cholesterol codes. The source codebook has not been verified, and the differences are descriptive rather than adjusted effects.
+
+The [browser validation](https://github.com/LeonardLeo/Cardiovascular-Health-and-Risk-Factor-Analysis/actions/runs/48030830999) checks the offline report, filtering, comparison matrix, reset control and desktop/mobile widths using the original source data.
 
 ## Data and methodology
 

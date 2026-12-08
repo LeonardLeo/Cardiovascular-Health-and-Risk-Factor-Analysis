@@ -1,6 +1,5 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import base64
 import json
 root=Path(__file__).resolve().parent
 out=root/"browser-review"
@@ -9,8 +8,6 @@ def capture(page,name):
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2")
     path=out/(name+".jpg")
     page.screenshot(path=str(path),type="jpeg",quality=82,full_page=True)
-    encoded=base64.b64encode(path.read_bytes()).decode()
-    for i in range(0,len(encoded),6000): print(f"PREVIEW_B64 {name} {i} {encoded[i:i+6000]}")
 with sync_playwright() as p:
     browser=p.chromium.launch()
     page=browser.new_page(viewport={"width":1440,"height":900})
